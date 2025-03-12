@@ -102,7 +102,7 @@ Packets to any other port is dropped.
 
 ![alt](<assets/Pasted image 20250306144842.png>)
 
-4. Add similar rules for https and dns (for dns, allow both udp and tcp)
+4. Add similar rules for https (port 443 tcp) and dns (port 53, allow both udp and tcp)
 
 ### 3d. Testing the router / firewall setup
 
