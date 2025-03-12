@@ -237,11 +237,11 @@ Choose mosquitto, nodered, grafana and influxdb (for nodered you need to build s
 
 Next create a docker macvlan network, in order to have a separate IP address for each container. 
 ```
-jpp@raspi:~/IOTstack $ nano docker-compose.yaml
+jpp@raspi:~/IOTstack $ nano docker-compose.yml
 ```
 
 ```
-  networks:
+networks:
   macvlan_net:
     driver: macvlan
     driver_opts:
