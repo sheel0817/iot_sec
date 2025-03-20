@@ -64,9 +64,9 @@ sequenceDiagram
 
 Next your aim is not only to intercept the MQTT traffic from ESP to broker, but want to modify the packet contents as well. This can be done with `ettercap`, but for more flexibility will switch `bettercap` tool.
 
-Open wireshark. Set display filter mqtt. Initially you dont see any mqtt packets. 
+Open wireshark in kali. Set display filter mqtt. Initially you dont see any mqtt packets. 
 
-`sudo apt install bettercap`
+In kali `sudo apt install bettercap`
 
 To see who are clients (just to replicate the step you already did with ettercap):
 ```
