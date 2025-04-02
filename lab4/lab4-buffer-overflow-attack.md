@@ -1,6 +1,8 @@
 
 # Lab4: Buffer overflow attack
 
+## 4.1 Demonstrate the attack
+
 1. Set up a project and add vulnerable.c as the project source (can start with helloworld example).
 2. Build and test. You should see test messages printed.
 3. Replicate the attack walkthrough steps as demonstrated in lecture4 materials. Modify the example in case your setup has different memory layout (check all important addresses during the attack preparation steps!!!) Document the following:
@@ -11,5 +13,8 @@
 4. Take a sample of application output when attack succeeds.
 
 Return to repo as `attack_setup_notes.md`
-	-
+
+## 4.2 Fix the vulnerability
+
+Locate vulnerable code in `vulnerable.c` and fix it. Commit your project into repo.
 
