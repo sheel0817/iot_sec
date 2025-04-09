@@ -56,6 +56,11 @@ Next step is to migrate this solution into your existing Raspberry Pi / ESP32 se
 
 #### 3.2.1 Create your own self-signed certificates
 
+Certificate creation has 3 steps:
+1. As in the role of the system admin, create system root key and certificate -> ca.key, ca.crt
+2. As in the role of measly developer, kindly request that your device gets a certificate == Create certificate signing request for a device (you need to do this for broker and ESP, we'll use terms "server" and "client" respectively).
+3. As in the role of the system admin, create a device certificate for the requested device and sign it using system ca.key
+
 ```
 jpp@raspberrypi:~ $ mkdir -p my-certs
 jpp@raspberrypi:~ $ cd my-certs/
@@ -70,6 +75,11 @@ jpp@raspberrypi:~/my-certs $ ls
 ca.crt  ca.key  ca.srl  server.crt  server.csr  server.key
 jpp@raspberrypi:~/my-certs $ 
 ```
+**Repeat these steps to create client.key, client.csr and client.crt to be used for ESP32!!!** 
+As for step 1 above you dont want to create another ca.key and ca.crt, they exist already.
+You need to replicate the server certificate request and certificate signing parts. In the certificate request part `"/C=FI/ST=Varsinais-Suomi/L=Turku/O=IoTServer/OU=MQTT/CN=192.168.1.13"` the CN (Common Name) can be edited to give your device a friendly name. For the server side it must be the IP address.
+Replace parts referring to "server" with "client". 
+
 
 | File         | Description                                                                                                                      | Who Uses It                                                                 |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -80,7 +90,7 @@ jpp@raspberrypi:~/my-certs $
 | `server.key` | **Server private key** — used to encrypt communication from the broker. Must match `server.crt`.                                 | Used by **Mosquitto**                                                       |
 | `server.csr` | **Certificate Signing Request** — created during server cert generation. It contains the public key and identifying info.        | Used **only when creating `server.crt`**                                    |
 
-**Repeat these steps to create client.key, client.csr and client.crt to be used for ESP32!!!**
+
 
 Copy the certificates required by mosquitto broker into folder that will be mounted to broker container:
 ```
