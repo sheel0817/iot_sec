@@ -90,7 +90,15 @@ Replace parts referring to "server" with "client".
 | `server.key` | **Server private key** — used to encrypt communication from the broker. Must match `server.crt`.                                 | Used by **Mosquitto**                                                       |
 | `server.csr` | **Certificate Signing Request** — created during server cert generation. It contains the public key and identifying info.        | Used **only when creating `server.crt`**                                    |
 
+You can check the validity of your certificates
+```
+openssl rsa -in client.key -check
+openssl verify -CAfile ca.crt client.crt
 
+These must match. If they don’t, the cert and key are not a valid pair:
+openssl x509 -in client.crt -noout -modulus | openssl md5
+openssl rsa -in client.key -noout -modulus | openssl md5
+```
 
 Copy the certificates required by mosquitto broker into folder that will be mounted to broker container:
 ```
