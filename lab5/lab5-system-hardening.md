@@ -95,9 +95,10 @@ You can check the validity of your certificates
 openssl rsa -in client.key -check
 openssl verify -CAfile ca.crt client.crt
 
-These must match. If they don’t, the cert and key are not a valid pair:
+These two below must match:  
 openssl x509 -in client.crt -noout -modulus | openssl md5
 openssl rsa -in client.key -noout -modulus | openssl md5
+If they don’t, the cert and key are not a valid pair.
 ```
 
 Copy the certificates required by mosquitto broker into folder that will be mounted to broker container:
@@ -130,7 +131,7 @@ To have the new service port open, you need to replace port 1883 with 8884
     - "8884:8884"
 ```
 
-Next you modify the `~/IOStack/volumes/mosquitto/mosquitto.conf` file:
+Next you modify the `~/IOTStack/volumes/mosquitto/config/mosquitto.conf` file:
 
 Our running ESP32 example had the connection configuration to service defined as in `https://test.mosquitto.org/config/` and ESP32 example code was connecting to ` .broker.address.uri = "mqtts://test.mosquitto.org:8884",` so you need to set up a similar configuration for your broker. Add links to the certs that you just mounted to container:
 
