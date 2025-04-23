@@ -94,6 +94,7 @@ You can check the validity of your certificates
 ```
 openssl rsa -in client.key -check
 openssl verify -CAfile ca.crt client.crt
+openssl verify -CAfile ca.crt server.crt
 
 These two below must match:  
 openssl x509 -in client.crt -noout -modulus | openssl md5
