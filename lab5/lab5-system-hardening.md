@@ -166,7 +166,7 @@ jpp@raspberrypi:~/my-certs $ mosquitto_pub -h 192.168.1.13 -p 8884 -t "test/topi
 You should be able to connect and get data published.
 #### 3.2.4 ESP32 configuration
 
-Copy the client certificate contents to ESP32 project certificate files (you need to copy all three: ca.crt to be able to verify broker identity, and client.key and client.crt for client identity). Set the broker url to `mqtts://192.168.1.13`
+Copy the client certificate contents to ESP32 project certificate files (you need to copy all three: ca.crt to be able to verify broker identity, and client.key and client.crt for client identity). Set the broker url to `mqtts://192.168.1.13:8884`
 
 Test and enjoy.
 
