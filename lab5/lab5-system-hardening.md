@@ -47,7 +47,7 @@ The ESP32 code was based on the MQTT TCP example that doesn't have any encryptio
 
 Create an example project based on that SSL mutual auth example. Do the following steps
 - Configure is the embedded LAB Wi-Fi SSID and password.
-- Generate a key pair for your device. When working on Windows command prompt / PowerShell, the instructions given in the example project info don't work as they are. But if you open up a git bash prompt in your project folder, then you can use the OpenSSL tools. Follow the instructions given in the examples to generate the client key and the certificate. Copy the contents of the generated files into the placeholders in your project, as instructed.
+- Generate a key pair for your device. When working on Windows command prompt / PowerShell, the instructions given in the example project info don't work as they are. But if you open up a git bash prompt in your project folder, then you can use the OpenSSL tools. Follow the instructions given in the examples (i.e. on that ESP `Show Examples` page) to generate the client key and the certificate. Copy the contents of the generated files into the placeholders in your project, as instructed.
 - When properly configured, the example code should have connection to the test.mosquitto.org and you should be able to test it having a connection from your  mobile phone (MyMQTT app or similar) to the unencrypted endpoint in that server. Both endpoints are going to the same broker, so you can publish or subscribe unencrypted messages with phone, and you can still see the messages coming from the TLS secured connection.
 
 ### 3.2 Create demo configuration
