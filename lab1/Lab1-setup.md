@@ -302,15 +302,21 @@ jpp@raspi:~/IOTstack $ ping 192.168.1.128
 
 Get and install prebuilt vm https://www.kali.org/docs/virtualization/import-premade-virtualbox/
 Make vm have **bridged connection** to your LAN.
-Boot vm and make sure you have connection to internet via ERX.
+Boot vm and make sure you have connection to internet via ERX. If installing before lab, use your normal connection to internet.
+
+**NOTE 1**
+It is preferred that you install Kali VM and OpenVAS before the lab. Downloading updates and OpenVAS db takes quite much time. Make sure you have wired Ethernet connection when downloading and installing the image. ERX can be connected to system when labs starts. Just do not make any live tests without ERX network. Installing Kali VM and OpenVAS is fine without ERX.
+
+**NOTE 2** Kali VM should have more memory than 2G bytes. When installing, use 8 Gbytes of base memory for Kali VM. This can be downgraded after install. Recommended minimal is 4G bytes. If your machine has enough RAM use 8 Gbytes.
+
+
 ```
 # check connection to ERX management IP == gateway IP
 ping 192.168.1.1
 # you cannot ping through firewall (firewall drops everything except dns,http,https)
-# so instead get google page to check that dns works and http works
-wget www.google.com
-cat index.html
-# should see some html + messy looking javascript from google
+# so instead get connection to funet.fi page to check that dns works and http works
+curl -vk nic.funet.fi
+# should see some html + connected and dns resolving succesfull
 ```
 Upgrade packets: Open a terminal
 ```
